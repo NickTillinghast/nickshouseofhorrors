@@ -35,7 +35,7 @@ const siteJsonLd = {
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: `${SITE_URL}/home`,
-      logo: `${SITE_URL}/apple-icon.png`,
+      logo: `${SITE_URL}/assets/icons/apple-icon.png`,
       sameAs: SOCIAL_LINKS.map((link) => link.href).filter(Boolean),
     },
   ],
@@ -67,11 +67,12 @@ export default async function HomePage() {
         <h1 className={styles.logoHeading}>
           <Image
             className={styles.logo}
-            src="/assets/gore-emblem-wide.svg"
+            // 136 KB at 2× its largest size (the original SVG is 1.2 MB). Straight from S3
+            src="/assets/gore-emblem-wide.webp"
+            unoptimized
             alt="Nicks House of Horrors"
-            width={2048}
-            height={1365}
-            sizes="(max-width: 720px) 100vw, 640px"
+            width={1280}
+            height={853}
             loading="eager"
             fetchPriority="high"
           />

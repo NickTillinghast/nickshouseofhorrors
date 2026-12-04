@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./MovieList.module.css";
@@ -20,6 +21,8 @@ type MovieListProps = {
   redBottom?: boolean;
   // Shown in place of the rows while the list has no movies
   emptyText?: string;
+  // A button or link under the empty text, e.g. "Create your Top 10" in an open promoted spot
+  emptyAction?: ReactNode;
   // Makes the title a link, e.g. to a fan list's own page
   titleHref?: string;
   // A small label above the title, e.g. "Promoted"
@@ -33,6 +36,7 @@ export default function MovieList({
   movies,
   redBottom = false,
   emptyText = "No movies yet.",
+  emptyAction,
   titleHref,
   badge,
 }: MovieListProps) {
@@ -55,7 +59,12 @@ export default function MovieList({
         {description && <p className={styles.description}>{description}</p>}
       </header>
 
-      {movies.length === 0 && <p className={styles.empty}>{emptyText}</p>}
+      {movies.length === 0 && (
+        <div className={styles.empty}>
+          <p>{emptyText}</p>
+          {emptyAction}
+        </div>
+      )}
 
       {/* tabIndex lets keyboard users scroll the box with the arrow keys */}
       <ol className={styles.scroller} tabIndex={0} hidden={movies.length === 0}>
@@ -67,6 +76,8 @@ export default function MovieList({
                 <Image
                   className={styles.thumb}
                   src={`https://image.tmdb.org/t/p/w92${movie.poster_path}`}
+                  // Straight from TMDB at the size above, not through our image resizer on Lambda
+                  unoptimized
                   alt=""
                   width={40}
                   height={60}

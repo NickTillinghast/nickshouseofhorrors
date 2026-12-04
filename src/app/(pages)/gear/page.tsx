@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { gearByCategory } from "@lib/gear";
+import { GEAR_OPEN, gearByCategory } from "@lib/gear";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Horror Gear",
   description: "Horror merch, decor and movie-night essentials picked by Nicks House of Horrors.",
   alternates: { canonical: "/gear" },
+  // Kept out of Google until the products are real (GEAR_OPEN in src/lib/gear.ts)
+  ...(GEAR_OPEN ? {} : { robots: { index: false, follow: false } }),
 };
 
 export default function GearPage() {

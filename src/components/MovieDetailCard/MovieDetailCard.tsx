@@ -13,6 +13,8 @@ import watchStyles from "./WhereToWatch.module.css";
 
 const POSTER_BASE_URL = "https://image.tmdb.org/t/p/w500";
 const OVERVIEW_MAX_LENGTH = 200;
+// Phones show the grid cards compact, so the description is cut shorter there
+const OVERVIEW_PHONE_LENGTH = 100;
 
 // Cut at the last full word before maxLength and add an ellipsis
 function truncate(text: string, maxLength: number) {
@@ -37,6 +39,9 @@ type MovieDetailCardProps = {
   commentsId?: string;
   // h1 on the movie's own page (its main heading for Google), h2 in grids and the popup
   headingLevel?: "h1" | "h2";
+  // The movie's own page: a big "Where to watch <title>" button right under the rating,
+  // since that's what people come from Google for. Elsewhere it's the small button at the end
+  watchFirst?: boolean;
 };
 
 export default function MovieDetailCard({
@@ -48,9 +53,12 @@ export default function MovieDetailCard({
   showComments = false,
   commentsId,
   headingLevel: Heading = "h2",
+  watchFirst = false,
 }: MovieDetailCardProps) {
   const year = movie.release_date?.slice(0, 4);
-  const isTruncated = !full && (movie.overview?.length ?? 0) > OVERVIEW_MAX_LENGTH;
+  const overview = movie.overview ?? "";
+  const isTruncated = !full && overview.length > OVERVIEW_MAX_LENGTH;
+  const isTruncatedOnPhones = !full && overview.length > OVERVIEW_PHONE_LENGTH;
   // A real link for search engines and new tabs, a plain click still opens the modal
   const movieHref = movie.id !== undefined ? `/movies/${movie.id}` : undefined;
 
@@ -58,6 +66,8 @@ export default function MovieDetailCard({
     <Image
       className={styles.poster}
       src={`${POSTER_BASE_URL}${movie.poster_path}`}
+      // Straight from TMDB at the size above, not through our image resizer on Lambda
+      unoptimized
       alt={`${movie.title} poster`}
       width={300}
       height={450}
@@ -111,6 +121,10 @@ export default function MovieDetailCard({
           {movie.runtime ? <li>{movie.runtime} min</li> : null}
         </ul>
 
+        {watchFirst && whereToWatch && (
+          <WhereToWatch {...whereToWatch} prominent label={`Where to watch ${movie.title}`} />
+        )}
+
         {movie.genres && (
           <ul className={styles.genres}>
             {movie.genres.map((genre) => (
@@ -119,25 +133,43 @@ export default function MovieDetailCard({
           </ul>
         )}
 
-        {movie.overview && (
+        {overview && (
           <p className={styles.overview}>
-            {isTruncated ? truncate(movie.overview, OVERVIEW_MAX_LENGTH) : movie.overview}
-            {isTruncated && (
-              <MovieModalTrigger className={modalStyles.more}>More</MovieModalTrigger>
+            {full ? (
+              overview
+            ) : (
+              // Two cuts of the description, CSS shows the short one on phones
+              <>
+                <span className={styles.overviewLong}>
+                  {truncate(overview, OVERVIEW_MAX_LENGTH)}
+                </span>
+                <span className={styles.overviewShort}>
+                  {truncate(overview, OVERVIEW_PHONE_LENGTH)}
+                </span>
+              </>
+            )}
+            {isTruncatedOnPhones && (
+              <MovieModalTrigger
+                className={`${modalStyles.more} ${isTruncated ? "" : styles.morePhoneOnly}`}
+              >
+                More
+              </MovieModalTrigger>
             )}
           </p>
         )}
 
         {/* The grid only gets a button, the list of services lives in the modal */}
-        <div className={styles.watch}>
-          {full ? (
-            whereToWatch && <WhereToWatch {...whereToWatch} />
-          ) : (
-            <MovieModalTrigger className={watchStyles.button} whereToWatch>
-              How to watch
-            </MovieModalTrigger>
-          )}
-        </div>
+        {!watchFirst && (
+          <div className={styles.watch}>
+            {full ? (
+              whereToWatch && <WhereToWatch {...whereToWatch} />
+            ) : (
+              <MovieModalTrigger className={watchStyles.button} whereToWatch>
+                How to watch
+              </MovieModalTrigger>
+            )}
+          </div>
+        )}
 
         {showComments && movie.id !== undefined && (
           <CommentSection thread={movieThread(movie.id)} id={commentsId} />

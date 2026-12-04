@@ -317,6 +317,8 @@ function Thumb({ path }: { path: string | null | undefined }) {
     <Image
       className={styles.thumb}
       src={`https://image.tmdb.org/t/p/w92${path}`}
+      // Straight from TMDB at the size above, not through our image resizer on Lambda
+      unoptimized
       alt=""
       width={40}
       height={60}

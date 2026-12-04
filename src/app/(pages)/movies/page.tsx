@@ -80,7 +80,9 @@ async function Movies({ searchParams }: MoviesPageProps) {
 
   return (
     <>
-      <h1>{subgenre ? subgenreHeading(subgenre) : "Horror Movies"}</h1>
+      <h1 className={`${styles.title} font-heading`}>
+        {subgenre ? subgenreHeading(subgenre) : "Horror Movies"}
+      </h1>
       <SubgenreFilter selectedId={subgenreId} />
 
       <MovieFeed

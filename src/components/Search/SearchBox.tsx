@@ -128,6 +128,8 @@ export default function SearchBox() {
                         <Image
                           className={styles.poster}
                           src={`https://image.tmdb.org/t/p/w92${movie.poster_path}`}
+                          // Straight from TMDB at the size above, not through our image resizer on Lambda
+                          unoptimized
                           alt=""
                           width={32}
                           height={48}

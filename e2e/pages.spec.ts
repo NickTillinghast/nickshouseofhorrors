@@ -43,3 +43,19 @@ test("an unknown page shows not found", async ({ page }) => {
   const response = await page.goto("/this-page-does-not-exist");
   expect(response?.status()).toBe(404);
 });
+
+// The favicon, tab icon and phone home-screen icon all load. Next's file-based icons in src/app
+// once got a second "?" in their address on AWS (the deploy id) and every one answered 400
+test("every icon in the page head loads", async ({ page, request }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "checked once");
+  await page.goto("/home");
+  const hrefs = await page
+    .locator('head link[rel="icon"], head link[rel="apple-touch-icon"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
+  expect(hrefs.length).toBeGreaterThan(0);
+  for (const href of hrefs) {
+    // A local server accepts the doubled "?", only AWS rejects it, so check the address itself
+    expect(href.split("?").length, `${href} has more than one "?"`).toBeLessThanOrEqual(2);
+    expect((await request.get(href)).status(), href).toBe(200);
+  }
+});

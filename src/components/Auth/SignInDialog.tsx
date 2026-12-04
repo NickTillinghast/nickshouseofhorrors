@@ -2,6 +2,7 @@
 
 import type { Ref } from "react";
 import SignInForm from "./SignInForm";
+import { SIGN_IN_PITCH, SIGN_IN_TITLE } from "./signInCopy";
 import modalStyles from "@components/MovieDetailCard/MovieModal.module.css";
 import styles from "./SignInDialog.module.css";
 
@@ -33,11 +34,8 @@ export default function SignInDialog({ ref, next }: SignInDialogProps) {
       </button>
 
       <div className={styles.content}>
-        <h2 className={styles.title}>Sign in to join the House</h2>
-        <p className={styles.text}>
-          Heart your favorites, vote in the Blood Bathroom and join the conversation. Everything is
-          saved to your profile.
-        </p>
+        <h2 className={styles.title}>{SIGN_IN_TITLE}</h2>
+        <p className={styles.text}>{SIGN_IN_PITCH}</p>
         <SignInForm next={next} />
       </div>
     </dialog>

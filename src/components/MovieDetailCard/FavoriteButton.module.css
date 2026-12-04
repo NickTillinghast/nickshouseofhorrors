@@ -1,9 +1,20 @@
+/* A 44px tap target around the 30px heart. The negative margin keeps it taking 30px in the layout */
 .favHeart {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -7px;
   padding: 0;
   border: none;
+  border-radius: 50%;
   background: none;
   cursor: pointer;
-  /* Unsaved: gray and faded so it reads as "not picked yet" */
+}
+
+/* Unsaved: gray and faded so it reads as "not picked yet" */
+.favHeart img {
   filter: grayscale(1);
   opacity: 0.5;
   transition:
@@ -12,19 +23,54 @@
     transform 0.2s;
 }
 
-.favHeart:hover {
+.favHeart:hover img {
   opacity: 0.8;
   transform: scale(1.25);
 }
 
 .favHeart:focus-visible {
   outline: 2px solid var(--color-blood-light);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 /* Saved: full color */
-.saved,
-.saved:hover {
+.saved img,
+.saved:hover img {
   filter: none;
   opacity: 1;
+}
+
+/* "Add to My Movies" / "In My Movies", just under the heart */
+.tip {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 2px);
+  left: 50%;
+  padding: 4px 8px;
+  border: 1px solid var(--color-blood);
+  border-radius: 6px;
+  background: #000;
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-weight: normal;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -4px);
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+
+.favHeart:hover .tip,
+.favHeart:focus-visible .tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Phones have no hover: a tap would leave the tip stuck on screen */
+@media (hover: none) {
+  .tip {
+    display: none;
+  }
 }

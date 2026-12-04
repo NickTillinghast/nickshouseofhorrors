@@ -12,6 +12,17 @@
   background: var(--color-blood);
 }
 
+/* A movie's own page: the main action, so a big filled button */
+.prominent {
+  padding: 12px 24px;
+  background: var(--color-blood);
+  font-weight: bold;
+}
+
+.prominent:hover:not(:disabled) {
+  background: var(--color-blood-light);
+}
+
 .button:disabled {
   opacity: 0.6;
   cursor: wait;

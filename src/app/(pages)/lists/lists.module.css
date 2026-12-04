@@ -368,7 +368,7 @@
 .rank {
   flex-shrink: 0;
   width: 2ch;
-  color: var(--color-blood);
+  color: var(--color-blood-light);
   font-size: 1.2rem;
   font-weight: bold;
   text-align: right;

@@ -40,6 +40,8 @@ export default function CommentsPanel({
             <Image
               className={styles.thumb}
               src={`https://image.tmdb.org/t/p/w92${posterPath}`}
+              // Straight from TMDB at the size above, not through our image resizer on Lambda
+              unoptimized
               alt=""
               width={32}
               height={48}

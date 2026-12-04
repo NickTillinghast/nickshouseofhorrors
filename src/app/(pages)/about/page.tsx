@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { MY_MOVIES_LABEL, NAV_LINKS } from "@lib/navigation";
 import { SITE_NAME } from "@lib/site";
 import styles from "./page.module.css";
 
@@ -43,6 +44,13 @@ const ROOMS = [
     cta: "Start hearting",
   },
 ];
+
+// The room of the house each card is, the same names as the navbar. Hearting has no room of
+// its own, it fills your My Movies
+function roomName(href: string) {
+  if (href === "/home") return MY_MOVIES_LABEL;
+  return NAV_LINKS.find((link) => link.href === href)?.room;
+}
 
 export default function AboutPage() {
   return (
@@ -103,6 +111,7 @@ export default function AboutPage() {
         <ul className={styles.rooms}>
           {ROOMS.map((room) => (
             <li key={room.title} className={styles.room}>
+              <p className={styles.roomName}>{roomName(room.href)}</p>
               <h3 className={styles.roomTitle}>{room.title}</h3>
               <p className={styles.roomText}>{room.text}</p>
               <Link href={room.href} className={styles.roomLink}>

@@ -22,6 +22,8 @@
   --color-blood: #b00000;
   --color-blood-dark: #7a0000;
   --color-blood-light: #e03030;
+  /* Small red text (taglines): light enough to read on the dark cards (about 6:1) */
+  --color-blood-text: #ff5c5c;
 
   --color-bone: #e8dfc8;
   --color-success: #3a9a5b;

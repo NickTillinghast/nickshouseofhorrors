@@ -121,7 +121,7 @@
 .tagline {
   margin: 0;
   font-style: italic;
-  color: var(--color-blood);
+  color: var(--color-blood-text);
 }
 
 .meta,
@@ -148,10 +148,50 @@
   text-align: left;
 }
 
+/* The grid card has two cuts of the description; phones get the short one (below) */
+.overviewShort,
+.morePhoneOnly {
+  display: none;
+}
+
 /* below md (768px) */
 @media (max-width: 767px) {
   .card {
     flex-direction: column;
+  }
+
+  /* Grid cards (not the popup or a movie's own page) go compact, so a long list of movies
+     doesn't turn into endless scrolling: a small poster beside the details, a short description */
+  .card:not(.cardFull) {
+    flex-direction: row;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .card:not(.cardFull) .posterButton {
+    width: 96px;
+    max-width: none;
+    align-self: flex-start;
+  }
+
+  .card:not(.cardFull) .info {
+    gap: 8px;
+  }
+
+  .card:not(.cardFull) .title {
+    font-size: 1.25rem;
+  }
+
+  .overviewLong {
+    display: none;
+  }
+
+  .overviewShort {
+    display: inline;
+  }
+
+  .morePhoneOnly {
+    display: inline;
   }
 
   /* A small centered poster, so the title and description show without much scrolling */

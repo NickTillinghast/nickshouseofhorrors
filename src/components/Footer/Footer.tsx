@@ -46,7 +46,8 @@ export default function Footer() {
             Follow
           </h2>
           <ul className={styles.socials}>
-            {SOCIAL_LINKS.map(({ href, label }) => {
+            {/* Only accounts that exist: one without a link yet stays off the page */}
+            {SOCIAL_LINKS.filter(({ href }) => href).map(({ href, label }) => {
               const icon = (
                 <svg viewBox="0 0 24 24" aria-hidden="true" className={styles.icon}>
                   <path d={ICONS[label]?.path} />
@@ -55,27 +56,16 @@ export default function Footer() {
 
               return (
                 <li key={label}>
-                  {href ? (
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.social}
-                      aria-label={`${SITE_NAME} on ${label}`}
-                      title={label}
-                    >
-                      {icon}
-                    </a>
-                  ) : (
-                    // No page yet, show the icon but don't link anywhere
-                    <span
-                      className={`${styles.social} ${styles.socialSoon}`}
-                      title={`${label} coming soon`}
-                    >
-                      {icon}
-                      <span className={styles.srOnly}>{label} coming soon</span>
-                    </span>
-                  )}
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.social}
+                    aria-label={`${SITE_NAME} on ${label}`}
+                    title={label}
+                  >
+                    {icon}
+                  </a>
                 </li>
               );
             })}

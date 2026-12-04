@@ -3,7 +3,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 // Files that never need the Supabase session refreshed
-const STATIC_PATH = /^\/(_next\/static|_next\/image|favicon\.ico|icon\.svg|assets\/)/;
+const STATIC_PATH = /^\/(_next\/static|_next\/image|favicon\.ico|assets\/)/;
 
 // On AWS, CloudFront adds a secret header to every request it forwards. Anything without it
 // came straight to the Lambda's own address, skipping CloudFront, and is turned away.

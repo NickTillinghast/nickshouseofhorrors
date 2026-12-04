@@ -61,3 +61,12 @@ test("Google gets a movie's title and canonical link in the head", async ({
   expect(head).toMatch(/<title>[^<]*The Shining/);
   expect(head).toMatch(/<link rel="canonical" href="[^"]*\/movies\/694"/);
 });
+
+// What people come from Google for: a big where-to-watch button near the top (still a click,
+// lookups cost Watchmode credits), and a way to the rest of the site instead of a ✕
+test("a movie's own page leads with where to watch", async ({ page }) => {
+  await open(page, "/movies/694");
+  await expect(page.getByRole("button", { name: "Where to watch The Shining" })).toBeVisible();
+  const back = page.getByRole("link", { name: /All horror movies/ });
+  await expect(back).toHaveAttribute("href", "/movies");
+});

@@ -87,7 +87,7 @@
 .rank {
   flex-shrink: 0;
   width: 2ch;
-  color: var(--color-blood);
+  color: var(--color-blood-light);
   font-size: 1.25rem;
   font-weight: bold;
   text-align: right;
@@ -129,15 +129,22 @@
 
 /* Holds the box open at a list-like height until movies are added */
 .empty {
-  display: grid;
+  display: flex;
   flex: 1;
-  place-items: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
   min-height: 360px;
   margin: 0;
   padding: 24px;
   color: var(--color-text-muted);
   font-size: 0.9rem;
   text-align: center;
+}
+
+.empty p {
+  margin: 0;
 }
 
 /* Phones: a shorter box, so the page doesn't turn into one long list */

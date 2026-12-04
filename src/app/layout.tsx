@@ -14,6 +14,16 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   keywords: SITE_KEYWORDS,
   applicationName: SITE_NAME,
+  // Plain files in public/assets/icons (served from S3), not icon.svg & co. in src/app: Next gives
+  // those addresses a "?hash" and then adds "?dpl=<commit>" with a second "?", which the server
+  // rejects (400, no favicon). /favicon.ico itself is rewritten to the same file in next.config.ts
+  icons: {
+    icon: [
+      { url: "/assets/icons/favicon.ico", sizes: "48x48", type: "image/x-icon" },
+      { url: "/assets/icons/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: { url: "/assets/icons/apple-icon.png", sizes: "180x180", type: "image/png" },
+  },
   openGraph: {
     siteName: SITE_NAME,
     type: "website",

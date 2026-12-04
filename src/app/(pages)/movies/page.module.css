@@ -5,6 +5,16 @@
   padding: 20px;
 }
 
+/* The page heading, in the horror font like every other page's (left, over the filter) */
+.title {
+  margin: 0;
+  color: var(--color-blood);
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: normal;
+  line-height: 1;
+  text-shadow: 0 0 24px color-mix(in srgb, var(--color-blood) 50%, transparent);
+}
+
 /* A movie's own page: readable width, centered (the modal has its own size) */
 .moviePage {
   width: 100%;
@@ -13,7 +23,20 @@
 }
 
 .movieWrap {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* "← All horror movies" (or "← Back") above a movie's own page */
+.backLink {
+  align-self: flex-start;
+  color: var(--color-text-muted);
+}
+
+.backLink:hover,
+.backLink:focus-visible {
+  color: var(--color-blood-light);
 }
 
 .grid {

@@ -12,12 +12,31 @@ const TYPE_LABELS: Record<WatchSource["type"], string> = {
   buy: "Buy",
 };
 
-export default function WhereToWatch({ sources, loading, error, load }: WatchState) {
+type WhereToWatchProps = WatchState & {
+  // The button's text, "How to watch" unless told otherwise
+  label?: string;
+  // A big filled button, for a movie's own page where it's the main thing people came for
+  prominent?: boolean;
+};
+
+export default function WhereToWatch({
+  sources,
+  loading,
+  error,
+  load,
+  label = "How to watch",
+  prominent = false,
+}: WhereToWatchProps) {
   if (!sources) {
     return (
       <div>
-        <button type="button" className={styles.button} onClick={load} disabled={loading}>
-          {loading ? "Looking…" : "How to watch"}
+        <button
+          type="button"
+          className={`${styles.button} ${prominent ? styles.prominent : ""}`}
+          onClick={load}
+          disabled={loading}
+        >
+          {loading ? "Looking…" : label}
         </button>
         {error && <p className={styles.message}>Couldn&apos;t load where to watch. Try again.</p>}
       </div>

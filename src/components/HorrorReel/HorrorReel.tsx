@@ -225,6 +225,8 @@ export default function HorrorReel({ initialMovies }: HorrorReelProps) {
                   <Image
                     className={styles.poster}
                     src={`https://image.tmdb.org/t/p/w342${movie.poster_path}`}
+                    // Straight from TMDB at the size above, not through our image resizer on Lambda
+                    unoptimized
                     alt=""
                     width={342}
                     height={513}
@@ -261,6 +263,8 @@ export default function HorrorReel({ initialMovies }: HorrorReelProps) {
               <Image
                 className={styles.resultPoster}
                 src={`https://image.tmdb.org/t/p/w185${winner.poster_path}`}
+                // Straight from TMDB at the size above, not through our image resizer on Lambda
+                unoptimized
                 alt=""
                 width={80}
                 height={120}

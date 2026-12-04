@@ -130,6 +130,13 @@ async function Lists({ searchParams }: Pick<PageProps<"/lists">, "searchParams">
             movies={[]}
             redBottom
             emptyText="This spot is waiting for a victim. Create your Top 10 and it could be yours."
+            emptyAction={
+              LIST_SALES_OPEN && (
+                <Link href="/lists/new/checkout" className={styles.create}>
+                  Claim this spot · {formatPrice(FIRST_LIST_PRICE_CENTS)}
+                </Link>
+              )
+            }
           />
         ))}
       </section>

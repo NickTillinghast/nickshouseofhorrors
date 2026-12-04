@@ -50,7 +50,8 @@ export default defineConfig({
     : {
         command: "npm run build && npm run start:standalone",
         url: `http://127.0.0.1:${PORT}/api/health`,
-        env: { PORT: String(PORT), HOSTNAME: "127.0.0.1" },
+        // A deployment id like the AWS build has (the git commit), so addresses come out the same
+        env: { PORT: String(PORT), HOSTNAME: "127.0.0.1", NEXT_DEPLOYMENT_ID: "e2e" },
         // Locally, a server you already started on 3100 is reused instead of building again
         reuseExistingServer: !process.env.CI,
         timeout: 5 * 60_000,

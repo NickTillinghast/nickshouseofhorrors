@@ -1,3 +1,5 @@
+import { GEAR_OPEN } from "./gear";
+
 // Name of the signed-in user's page of hearted movies (/profile), used everywhere it's linked
 export const MY_MOVIES_LABEL = "My Movies";
 
@@ -14,7 +16,8 @@ export const NAV_LINKS: NavLink[] = [
   { href: "/home", room: "The Foyer", label: "Home" },
   { href: "/movies", room: "The Screening Room", label: "Movies" },
   { href: "/quiz", room: "The Study", label: "Quiz" },
-  { href: "/gear", room: "The Butcher's Kitchen", label: "Horror Gear" },
+  // Hidden until it has real products (GEAR_OPEN in src/lib/gear.ts)
+  ...(GEAR_OPEN ? [{ href: "/gear", room: "The Butcher's Kitchen", label: "Horror Gear" }] : []),
   { href: "/about", room: "The Master's Quarters", label: "About" },
   { href: "/lists", room: "The Trophy Room", label: "The Lists" },
   // Already a room of the house, so no second name
@@ -28,7 +31,7 @@ export const LEGAL_LINKS = [
   { href: "/refunds", label: "Refunds" },
 ];
 
-// Footer social icons. An empty href shows the icon greyed out as "coming soon"
+// Footer social icons. One with an empty href is left off until its page exists
 // TODO: add the Facebook page link
 export const SOCIAL_LINKS = [
   { label: "GitHub", href: "https://github.com/NickTillinghast/nickshouseofhorrors" },

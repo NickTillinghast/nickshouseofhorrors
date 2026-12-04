@@ -47,6 +47,13 @@
   line-height: 0;
 }
 
+/* Desktop: a little smaller, so Nick's picks start to show without scrolling */
+@media (min-width: 1024px) {
+  .logoHeading {
+    max-width: 480px;
+  }
+}
+
 .logo {
   width: 100%;
   height: auto;

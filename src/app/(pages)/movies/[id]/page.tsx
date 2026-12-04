@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import type { MovieResponse } from "moviedb-promise";
 import { getMovie } from "@lib/tmdb";
 import { SITE_URL } from "@lib/site";
-import CloseButton from "./CloseButton";
+import BackLink from "./BackLink";
 import MovieDetails from "./MovieDetails";
 import styles from "../page.module.css";
 
@@ -95,9 +95,8 @@ async function Movie({ params }: Pick<PageProps<"/movies/[id]">, "params">) {
           __html: JSON.stringify(movieJsonLd(movie)).replace(/</g, "\\u003c"),
         }}
       />
-      {/* Same spot as the modal's close button, the card leaves room for it */}
       <div className={styles.movieWrap}>
-        <CloseButton />
+        <BackLink />
         <MovieDetails movie={movie} />
       </div>
     </>

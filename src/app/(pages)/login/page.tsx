@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import SignInForm from "@components/Auth/SignInForm";
+import { SIGN_IN_PITCH, SIGN_IN_TITLE } from "@components/Auth/signInCopy";
 import { createClient } from "@lib/supabase/server";
 import { safeRedirect } from "@lib/safeRedirect";
 import styles from "./page.module.css";
@@ -15,8 +16,8 @@ export const metadata: Metadata = {
 export default function LoginPage(props: PageProps<"/login">) {
   return (
     <main className={styles.page}>
-      <h1>Sign in</h1>
-      <p className={styles.text}>Sign in to heart movies and keep them on your profile.</p>
+      <h1>{SIGN_IN_TITLE}</h1>
+      <p className={styles.text}>{SIGN_IN_PITCH}</p>
 
       {/* Reads the URL and login cookie at request time, so it sits inside Suspense */}
       <Suspense>

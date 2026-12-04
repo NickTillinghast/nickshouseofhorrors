@@ -118,7 +118,9 @@ function NavLinks({ pathname }: { pathname?: string }) {
       >
         <Image
           className={styles.logo}
-          src="/assets/gore-instagram.svg"
+          // 11 KB, 3× the size shown (the original SVG is 2.3 MB). Straight from S3
+          src="/assets/gore-instagram.webp"
+          unoptimized
           alt=""
           width={44}
           height={44}

@@ -31,6 +31,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/", destination: "/home", permanent: false }];
   },
+  // Browsers ask for /favicon.ico on their own; the file lives with the other icons (see layout.tsx)
+  async rewrites() {
+    return [{ source: "/favicon.ico", destination: "/assets/icons/favicon.ico" }];
+  },
   // Next's default list plus Googlebot. Next normally streams page titles and canonical links
   // into the <body> for Googlebot, and Search Console then treated movie pages as duplicates
   // (in the raw HTML every movie page has the same empty <head>). These bots get them in <head>

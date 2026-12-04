@@ -4,6 +4,7 @@ import { SITE_URL } from "@lib/site";
 import { SUBGENRES, subgenreHref } from "@lib/subgenres";
 import { getFeaturedList, getPublishedLists } from "@lib/userLists";
 import { BATTLES_PATH, battleHref, getBattles } from "@lib/battles";
+import { GEAR_OPEN } from "@lib/gear";
 
 // How many A–Z pages of the movie feed to list, 20 movies each
 const FEED_PAGES = 10;
@@ -36,7 +37,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     })),
     { url: `${SITE_URL}/quiz`, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE_URL}/gear`, changeFrequency: "weekly", priority: 0.6 },
+    ...(GEAR_OPEN
+      ? [{ url: `${SITE_URL}/gear`, changeFrequency: "weekly" as const, priority: 0.6 }]
+      : []),
     { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.5 },
     ...["/terms", "/privacy", "/refunds"].map((path) => ({
       url: `${SITE_URL}${path}`,

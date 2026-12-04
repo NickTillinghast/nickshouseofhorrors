@@ -95,27 +95,10 @@ a.social:focus-visible {
   outline-offset: 2px;
 }
 
-.socialSoon {
-  border-color: var(--color-border);
-  background: none;
-  color: var(--color-text-muted);
-  opacity: 0.5;
-  cursor: default;
-}
-
 .icon {
   width: 18px;
   height: 18px;
   fill: currentColor;
-}
-
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 .list a,
